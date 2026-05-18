@@ -1,65 +1,215 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import {
+  featuredCaseStudies,
+  hero,
+  otherProjects,
+  testimonials,
+} from "@/lib/content";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <>
+      <SiteHeader />
+      <main>
+        <section
+          id="hero"
+          className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
+        >
+          <p className="text-sm text-muted-foreground">{hero.greeting}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+            {hero.headline}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <div className="mt-6 max-w-2xl space-y-4 text-muted-foreground">
+            {hero.bio.split("\n\n").map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={hero.cta.connect} className={cn(buttonVariants())}>
+              Let&apos;s Connect
+            </Link>
+            <Link
+              href={hero.cta.about}
+              className={cn(buttonVariants({ variant: "outline" }))}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
+              About Me
+            </Link>
+          </div>
+        </section>
+
+        <Separator />
+
+        <section
+          id="featured"
+          className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
+        >
+          <h2 className="text-center text-3xl font-semibold tracking-tight">
+            Featured Case Studies
+          </h2>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {featuredCaseStudies.map((study) => (
+              <Card key={study.slug} className="overflow-hidden pt-0">
+                <div className="relative aspect-[4/3] bg-muted">
+                  <Image
+                    src={study.image}
+                    alt={study.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                </div>
+                <CardHeader>
+                  <Badge variant="secondary" className="w-fit">
+                    {study.name}
+                  </Badge>
+                  <CardTitle className="text-lg leading-snug">
+                    {study.description}
+                  </CardTitle>
+                </CardHeader>
+                <CardFooter>
+                  <Link
+                    href={`/case-studies/${study.slug}`}
+                    className={cn(buttonVariants({ variant: "secondary", size: "sm" }))}
+                  >
+                    View Case Study
+                  </Link>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="projects"
+          className="bg-muted/40 py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 className="text-center text-3xl font-semibold tracking-tight">
+              A few of my other projects
+            </h2>
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              {otherProjects.map((project) => (
+                <Card key={project.name} className="overflow-hidden pt-0">
+                  <div className="relative aspect-video bg-muted">
+                    <Image
+                      src={project.image}
+                      alt={project.name}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                  </div>
+                  <CardHeader>
+                    <CardTitle>{project.name}</CardTitle>
+                    <CardDescription className="text-base leading-relaxed">
+                      {project.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardFooter>
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        buttonVariants({ variant: "secondary", size: "sm" })
+                      )}
+                    >
+                      Check it out!
+                      <ArrowUpRight className="ml-1 size-3.5" />
+                    </a>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="testimonials"
+          className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
+        >
+          <h2 className="text-center text-3xl font-semibold tracking-tight">
+            Testimonials
+          </h2>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {testimonials.map((item) => (
+              <Card key={item.name}>
+                <CardHeader>
+                  <CardTitle className="text-lg leading-snug">
+                    {item.quote}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {item.body}
+                  </p>
+                  <div className="mt-6 flex items-center gap-3">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      width={48}
+                      height={48}
+                      className="size-12 rounded-full object-cover"
+                    />
+                    <div>
+                      <p className="text-sm font-semibold">{item.name}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {item.role}{" "}
+                        <a
+                          href={item.companyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-2 hover:text-foreground"
+                        >
+                          {item.company}
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="border-t bg-muted/40 py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
+            <h2 className="text-3xl font-semibold tracking-tight">
+              Let&apos;s Connect
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+              Ready to talk about your product? Book a free consultation and we
+              can discuss goals, timelines, and scope.
+            </p>
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="https://calendly.com/nabilahsan/free-consultation-with-nabil-ux-design-services"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: "lg" }), "mt-6")}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+              Schedule a call
+            </a>
+          </div>
+        </section>
       </main>
-    </div>
+      <SiteFooter />
+    </>
   );
 }
