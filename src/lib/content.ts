@@ -3,41 +3,14 @@ export const site = {
   title: "Nabil Ahsan - Product Designer",
   description:
     "I love designing and building products that delight people like you and me",
-  location: "Houston, TX",
+  email: "nabilahsan95@gmail.com",
   logo: {
     dark: "https://cdn.prod.website-files.com/606216181787c732e0b9593e/66ccad57ea7904175a1f38b2_nabilahsan_logo_black.svg",
     green: "https://cdn.prod.website-files.com/606216181787c732e0b9593e/6454f6c7731f7051b2a7a899_nabilahsan_logo_green.svg",
   },
-  calendly:
-    "https://calendly.com/nabilahsan/free-consultation-with-nabil-ux-design-services",
 } as const;
 
-export const navLinks = [
-  { label: "Case Studies", href: "#featured" },
-  { label: "About", href: "#hero" },
-  { label: "Blog", href: "#" },
-  { label: "Contact", href: "#contact" },
-] as const;
-
-export const footerLinks = {
-  main: [
-    { label: "Portfolio", href: "#featured" },
-    { label: "About", href: "#hero" },
-    { label: "Blog", href: "#" },
-    { label: "Contact", href: "#contact" },
-  ],
-  extra: [
-    {
-      label: "My Reading List",
-      href: "https://nabilahsan.notion.site/76b4f79882744bea8b4e2e21ae4557da?v=aa67225786474977a2e974299d793dab",
-      external: true,
-    },
-    {
-      label: "Favorite Tech Events in Houston",
-      href: "#",
-    },
-  ],
-} as const;
+export const navLinks = [{ label: "About", href: "/about" }] as const;
 
 export const hero = {
   greeting: "Hey there!",
@@ -45,7 +18,75 @@ export const hero = {
   bio: `I've shaped product strategy and driven growth at eight ventures across B2B and B2C, guiding products from initial concept to market success.
 
 Currently, I design software at a publicly traded E&P company that supports exploration, drilling, production, and operational workflows in upstream oil and gas.`,
-  cta: { connect: "#contact", about: "#hero" },
+} as const;
+
+export const about = {
+  title: "About Me | Nabil Ahsan - Product Designer",
+  headline: "Nabil Ahsan. Software Designer.",
+  intro: [
+    "I've helped eight early-stage startups turn their ideas into successful products. Design is at my core, but building great products is my playground.",
+    "When you work with me, you get someone who will roll up their sleeves and help build your company, not just your product. I've done this before, I know what works, and I'm ready to do it again.",
+  ],
+  speaking: {
+    image:
+      "https://cdn.prod.website-files.com/606216181787c732e0b9593e/673a185dd2d3bd0a468cd18b_IMG-20241108-WA0022.jpg",
+    caption: "Speaking at",
+    event: "Side Project Society",
+    eventUrl:
+      "https://www.linkedin.com/posts/danyalmahmud_we-closed-out-the-last-side-project-society-ugcPost-7260769892239355904-EUmT?utm_source=share&utm_medium=member_desktop",
+    suffix: "about my startup, Halal Diner's Club",
+  },
+  personal: {
+    heading: "When I am not designing...",
+    body: "I love to travel to different countries with my wife and explore new cultures and cuisines. I speak at events about my work and the projects I am working on. I also like to be involved in as many events as possible that helps me meet new and talented people and improve my skills",
+    images: [
+      "https://cdn.prod.website-files.com/606216181787c732e0b9593e/673a1ae22dd4689bf757aaa3_IMG20220811113247.jpg",
+      "https://cdn.prod.website-files.com/606216181787c732e0b9593e/673a1db0b054cdcdc83d165a_IMG20240504082044.jpg",
+      "https://cdn.prod.website-files.com/606216181787c732e0b9593e/673a1850b28a4d3505d11cb7_94d04497c331d166756984b40572fe763c0690c2.jpg",
+      "https://cdn.prod.website-files.com/606216181787c732e0b9593e/673a1882b28a4d3505d1482c_GL3cmTEWAAEQr9R.jpeg",
+      "https://cdn.prod.website-files.com/606216181787c732e0b9593e/673a18c64f77846940566b40_WhatsApp%20Image%202024-08-23%20at%2012.15.31_7168b6cf.jpg",
+    ],
+  },
+  experience: [
+    {
+      title: "Design Strategist",
+      company: "Reinforce Lab",
+      companyUrl: "https://reinforcelab.com/",
+      dates: "January 2023 - September 2024",
+      description:
+        "Reinforce Lab is a marketing agency where I led creative strategy for their design and development departments. I also helped secure leads for their services and grow the company.",
+    },
+    {
+      title: "Product Designer",
+      company: "Bohemian Innovation",
+      companyUrl: "https://bohemian.cc/",
+      dates: "February 2021 - December 2022",
+      description:
+        "During my time at Bohemian Innovation, a venture studio, I worked with numerous tech startups in different industries, helping them bring their ideas from nothing, all the way to launch. I did this through designing the apps and working with leadership on the strategy and business model.",
+    },
+    {
+      title: "Product Designer",
+      company: "Fractal Grid",
+      dates: "October 2019 - Present",
+      description:
+        "Fractal Grid is my own design studio. I work directly with startups and founders on design and strategy, using my years of experience to help them bring their ideas to life.",
+    },
+    {
+      title: "Product Design Intern",
+      company: "HCSS",
+      companyUrl: "https://www.hcss.com/",
+      dates: "February 2019 - July 2019",
+      description:
+        "At HCSS, I led the redesign for an enterprise iPad app that helped construction workers at job sites across the US maintain their heavy machinery and log their work hours.",
+    },
+    {
+      title: "Founding Product Designer",
+      company: "Shoot Technologies",
+      dates: "April 2018 - May 2019",
+      description:
+        "At my first startup, Shoot, I designed and built a photographer booking platform in 3 months from the ground up, resulting in 40+ bookings and $3500 in revenue. We were a team of 3 college students specializing in design, development, sales, and marketing.",
+    },
+  ],
 } as const;
 
 export const featuredCaseStudies = [
@@ -95,6 +136,20 @@ export const otherProjects = [
 ] as const;
 
 export const testimonials = [
+  {
+    quote:
+      "Nabil shapes the visual language of the products we build.",
+    body: `Nabil shapes the visual language of the products we build. His work ensures that every interface feels considered, coherent, and aligned with the humans using it. He brings a sharp design sensibility and a collaborative approach that keeps aesthetics and usability in lockstep.
+
+What makes Nabil's work stand out is the way he pairs exceptional visual taste with deep product intuition. He does not approach design as surface-level aesthetics; he thinks in systems, interaction patterns, user behavior, hierarchy, conversion, and the subtle moments that make a product feel effortless.
+
+His work has that rare combination of polish and purpose. Every layout, flow, and detail feels intentional, from the macro-level product architecture down to the micro-interactions, visual rhythm, and information density. Nabil has a strong instinct for creating experiences that feel premium, intuitive, and commercially sharp without becoming overdesigned.`,
+    name: "Samad Ahmed",
+    role: "Founder at",
+    company: "Chamoy Labs",
+    companyUrl: "https://chamoylabs.com/",
+    image: "/images/testimonials/samad-ahmed.png",
+  },
   {
     quote:
       "He was a sponge, soaking up everything he could to elevate his design skills",

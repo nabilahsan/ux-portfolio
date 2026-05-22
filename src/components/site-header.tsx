@@ -15,6 +15,8 @@ import {
 import { navLinks, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
+const mailto = `mailto:${site.email}`;
+
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -40,51 +42,42 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <a
-            href={site.calendly}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(buttonVariants({ size: "sm" }))}
-          >
+          <a href={mailto} className={cn(buttonVariants({ size: "sm" }))}>
             Let&apos;s Talk
           </a>
         </nav>
 
-        <Sheet>
-          <SheetTrigger
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "icon" }),
-              "md:hidden"
-            )}
-            aria-label="Open menu"
-          >
-            <Menu className="size-5" />
-          </SheetTrigger>
-          <SheetContent side="right">
-            <SheetHeader>
-              <SheetTitle>Menu</SheetTitle>
-            </SheetHeader>
-            <nav className="mt-6 flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="text-lg font-medium"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <a
-                href={site.calendly}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(buttonVariants(), "mt-2 w-fit")}
-              >
-                Let&apos;s Talk
-              </a>
-            </nav>
-          </SheetContent>
-        </Sheet>
+        <div className="flex items-center gap-2 md:hidden">
+          <a href={mailto} className={cn(buttonVariants({ size: "sm" }))}>
+            Let&apos;s Talk
+          </a>
+          <Sheet>
+            <SheetTrigger
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "icon" })
+              )}
+              aria-label="Open menu"
+            >
+              <Menu className="size-5" />
+            </SheetTrigger>
+            <SheetContent side="right">
+              <SheetHeader>
+                <SheetTitle>Menu</SheetTitle>
+              </SheetHeader>
+              <nav className="mt-6 flex flex-col gap-4">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className="text-lg font-medium"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );
